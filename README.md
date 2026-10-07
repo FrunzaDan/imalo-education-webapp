@@ -1,6 +1,6 @@
 # Imalo Education Webapp
 
-Imalo Education Webapp is a full-stack app for the day-to-day admin of an afterschool program. It tracks the scholars (students) and their parents, the weekly schedule of when each scholar is picked up, and daily attendance, including whether they had lunch or used transport. Lunch and transport are priced per school, so the attendance pages can show what each day costs. The app is made of an Angular UI, a single-project ASP.NET Core Web API and a SQL Server database, using plain ADO.NET with parameterized SQL instead of an ORM. It's a learning project meant to run on a local machine, which is why it deliberately has no login.
+Imalo Education Webapp is a full-stack app for the day-to-day admin of an afterschool program. It tracks the scholars (students) and their parents, the weekly schedule of when each scholar is picked up, and daily attendance, including whether they had lunch or used transport. Lunch and transport are priced per school, so the attendance pages can show what each day costs. The app is made of an Angular UI, an ASP.NET Core Web API split into four projects (Domain, BusinessLogic, DataAccess and WebAPI) and a SQL Server database, using plain ADO.NET with parameterized SQL instead of an ORM. It's a learning project meant to run on a local machine, which is why it deliberately has no login.
 
 ---
 
