@@ -17,8 +17,7 @@ How to build, test and run the database, API and UI locally.
 - `run.sh` — the full dev environment. Safe to re-run.
 - `.run/` — logs (`api.log`, `sqlpackage.log`), gitignored.
 - `.vscode/` — shared VS Code tasks (`run.sh`, `build.sh`, `ng serve`, `ng test`), launch configs (API, `ng serve`, `ng test` in Node, "API + UI") and recommended extensions. Same in all three sibling apps. Open the repo root, not `src/UI/`.
-- `global.json` (repo root) — .NET 10 SDK, and `dotnet test` on Microsoft Testing Platform.
-- `src/DB/ImaloEducation/global.json` — pins .NET 8 for the DB project. Keep it.
+- `global.json` (repo root) — .NET 10 SDK for every project, the DB one included, and `dotnet test` on Microsoft Testing Platform.
 - `src/UI/angular.json` — `outputMode: "server"`, dev server on port 4203.
 
 ## How it works
@@ -51,6 +50,21 @@ docker run -e "ACCEPT_EULA=1" -e "MSSQL_SA_PASSWORD=MyStrongPassw0rd?" \
 
 - `npm run build` outputs `dist/imalo-education-webapp/browser` and `dist/imalo-education-webapp/server`.
 - `npm run serve:ssr:imalo-education-webapp` runs the built server on port 4000, with `NG_ALLOWED_HOSTS=localhost,127.0.0.1`. That's only needed for deploying; `run.sh` doesn't use it.
+
+### When `run.sh` stops with an error
+
+It checks the usual problems first and says what to do. Problems that waiting can't fix
+fail in seconds instead of after the 180 s deploy timeout:
+
+- **.NET SDK missing:** names the version `global.json` needs, the installed SDKs and the download page.
+- **Port taken** (API, Angular dev server or SQL): checked before anything starts; names the process holding it (usually a leftover run, so `kill <pid>`).
+- **Docker Desktop missing or slow to start:** says so instead of hanging.
+- **Container created with another SA password** (it's shared with the sibling apps): offers `SQL_SA_PASSWORD='…' ./run.sh`, or `docker rm -f sqlserver && ./run.sh`, which deletes every app's database.
+- **Container stops while SQL Server starts:** prints its last log lines (usually too little Docker memory: give it at least 2 GB).
+- **Deploy or API failure:** prints the end of `.run/sqlpackage.log` or `.run/api.log`.
+- **Changed `package-lock.json`** (e.g. after a `git pull`): reinstalls the npm packages before starting Angular.
+
+`Ctrl+C` stops the API and the dev server.
 
 ## Gotchas / conventions
 

@@ -95,8 +95,8 @@
           />
           @if (busiestDayOfMonth(); as busiest) {
             <p class="chart-insight">
-              Busiest day: <strong>{{ busiest.label }}</strong
-              >, with {{ busiest.value }} scholars.
+              Busiest day: <strong>{{ busiest.label }}</strong>, with
+              {{ busiest.value }} scholars.
             </p>
           }
         </article>
@@ -208,8 +208,8 @@
           />
           @if (busiestDayOfYear(); as busiest) {
             <p class="chart-insight">
-              Busiest day of the year: <strong>{{ busiest.label }}</strong
-              >, with {{ busiest.value }} scholars.
+              Busiest day of the year: <strong>{{ busiest.label }}</strong>,
+              with {{ busiest.value }} scholars.
             </p>
           }
         </article>
@@ -258,8 +258,8 @@
           />
           @if (busiestMonthOfYear(); as busiest) {
             <p class="chart-insight">
-              Fullest month: <strong>{{ busiest.label }}</strong
-              >, about {{ formatAverage(busiest.value) }} a day.
+              Fullest month: <strong>{{ busiest.label }}</strong>, about
+              {{ formatAverage(busiest.value) }} a day.
             </p>
           }
         </article>

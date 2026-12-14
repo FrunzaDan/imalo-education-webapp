@@ -10,7 +10,6 @@ The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/Imalo
   - DSP is `SqlAzureV12DatabaseSchemaProvider`, because Azure SQL Edge reports itself as SQL Server 2019.
   - It has no pre- or post-deployment scripts.
 - `Tables/` — `Scholar`, `ScholarPickupSchedule`, `ScholarAttendance`, `ScholarParent`, `ScholarAuditLog`.
-- `global.json` — pins the .NET 8 SDK for this project. Keep it.
 
 ## How it works
 

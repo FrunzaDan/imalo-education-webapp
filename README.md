@@ -29,8 +29,7 @@ Imalo Education Webapp is a full-stack app for the day-to-day admin of an afters
 
 Before running this project, ensure you have the following installed:
 
-- .NET 10 SDK (10.0.401 or newer, pinned in `global.json`)
-- .NET 8 SDK (the database project's `src/DB/ImaloEducation/global.json` pins it for the SQL build tooling)
+- .NET 10 SDK (10.0.405 or newer, pinned in `global.json`)
 - Node.js `^22.22.3`, `^24.15.0` or `>=26` with npm
 - Docker Desktop (runs the SQL Server container)
 - A trusted ASP.NET Core dev certificate: `dotnet dev-certs https --trust` (once per machine)

@@ -192,7 +192,6 @@ SaveAttendanceHandler ──► ScholarRepository
 ### What you need installed
 
 - .NET 10 SDK (pinned in `global.json`)
-- .NET 8 SDK (pinned by `src/DB/ImaloEducation/global.json` for the database build; keep it)
 - Node.js 22, 24 or 26 with npm
 - Docker Desktop
 - A trusted dev certificate, once per machine: `dotnet dev-certs https --trust`

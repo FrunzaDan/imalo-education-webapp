@@ -446,7 +446,7 @@ See [Error Handling](#error-handling). Serialization is default System.Text.Json
 
 ### Technology and deployment
 
-SQL Server: an Azure SQL Edge container named `sqlserver` on port 1433, shared with the sibling apps, with an optional Windows local-server fallback. The SSDT project (`Microsoft.Build.Sql` 2.3.0, Azure SQL schema provider) contains only five tables — no procedures, views, seed data or pre/post-deployment scripts. `run.sh` publishes the dacpac with `sqlpackage /p:BlockOnPossibleDataLoss=false`. There are no migrations.
+SQL Server: an Azure SQL Edge container named `sqlserver` on port 1433, shared with the sibling apps, with an optional Windows local-server fallback. The SSDT project (`Microsoft.Build.Sql` 2.4.0, Azure SQL schema provider) contains only five tables — no procedures, views, seed data or pre/post-deployment scripts. `run.sh` publishes the dacpac with `sqlpackage /p:BlockOnPossibleDataLoss=false`. There are no migrations.
 
 ### Schema
 
