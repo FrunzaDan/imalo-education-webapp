@@ -7,7 +7,7 @@ The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/Imalo
 ## Key files / paths
 
 - `ImaloEducation.sqlproj`:
-  - DSP is `SqlAzureV12DatabaseSchemaProvider`, because Azure SQL Edge reports itself as SQL Server 2019.
+  - DSP is `SqlAzureV12DatabaseSchemaProvider`, because the local database is the Azure SQL Database container.
   - It has no pre- or post-deployment scripts.
 - `Tables/` — `Scholar`, `ScholarPickupSchedule`, `ScholarAttendance`, `ScholarParent`, `ScholarAuditLog`.
 

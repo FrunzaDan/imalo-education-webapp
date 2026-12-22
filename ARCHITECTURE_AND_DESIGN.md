@@ -446,7 +446,7 @@ See [Error Handling](#error-handling). Serialization is default System.Text.Json
 
 ### Technology and deployment
 
-SQL Server: an Azure SQL Edge container named `sqlserver` on port 1433, shared with the sibling apps, with an optional Windows local-server fallback. The SSDT project (`Microsoft.Build.Sql` 2.4.0, Azure SQL schema provider) contains only five tables — no procedures, views, seed data or pre/post-deployment scripts. `run.sh` publishes the dacpac with `sqlpackage /p:BlockOnPossibleDataLoss=false`. There are no migrations.
+SQL Server: an Azure SQL Database container `azure-sql-dev` (`compose.yaml`) on port 1433, shared with the sibling apps, with an optional Windows local-server fallback. The SSDT project (`Microsoft.Build.Sql` 2.4.0, Azure SQL schema provider) contains only five tables — no procedures, views, seed data or pre/post-deployment scripts. `run.sh` publishes the dacpac with `sqlpackage /p:BlockOnPossibleDataLoss=false`. There are no migrations.
 
 ### Schema
 
@@ -503,7 +503,7 @@ One pooled connection per repository call via `SqlConnectionFactory`. No server-
 | User secrets / environment variables | supported (`UserSecretsId` set); `run.sh` passes `ConnectionStrings__Docker` |
 | `UI/src/environments/environment.ts` | `apiUrl`, `phoneNumberRegex` — one file, no per-environment variants |
 | `UI/public/assets/schools.json` | school id, name, color, lunch and transport price |
-| `run.sh` environment | `SQL_IMAGE`, `SQL_CONTAINER_NAME`, `SQL_SA_PASSWORD`, `SQL_PORT`, `SQL_PLATFORM`, `SQL_DATABASE`, `API_URL` |
+| `run.sh` environment | `SQL_IMAGE`, `SQL_CONTAINER_NAME`, `SQL_SA_PASSWORD`, `SQL_PORT`, `SQL_DATABASE`, `API_URL` |
 
 `DatabaseOptions` is validated at startup. The committed Docker connection string contains the local development `sa` password. The only runtime toggle is the UI's API-logging switch.
 

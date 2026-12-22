@@ -181,7 +181,7 @@ SaveAttendanceHandler ──► ScholarRepository
 
 | Tool | Why |
 |---|---|
-| **Azure SQL Edge** (Docker) | SQL Server that runs on an Apple Silicon Mac. |
+| **Azure SQL Database container** (Docker) | Microsoft's SQL engine for local development. Runs natively on Apple Silicon Macs, Windows (WSL2) and Linux. In public preview. |
 | **SSDT / `Microsoft.Build.Sql`** | The schema as `.sql` files in source control. |
 | **`sqlpackage`** | Publishes the schema, applying only the differences. |
 
@@ -202,7 +202,7 @@ SaveAttendanceHandler ──► ScholarRepository
 ./run.sh
 ```
 
-It starts Docker and the `sqlserver` container, builds and publishes the database, starts the API on `https://localhost:7244`, then starts the UI on `http://localhost:4203` and opens the browser. `Ctrl+C` stops the API and the UI; the database keeps running. It's safe to run again.
+It starts Docker and the `azure-sql-dev` container, builds and publishes the database, starts the API on `https://localhost:7244`, then starts the UI on `http://localhost:4203` and opens the browser. `Ctrl+C` stops the API and the UI; the database keeps running. It's safe to run again.
 
 There is no login: the app opens straight on the dashboard. To have something to look at, go to **About** and generate demo data.
 

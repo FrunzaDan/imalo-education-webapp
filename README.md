@@ -20,7 +20,7 @@ Imalo Education Webapp is a full-stack app for the day-to-day admin of an afters
 
 - **Frontend:** Angular 22.2 (standalone components, signals, zoneless), SSR via `@angular/ssr` + Express, TypeScript
 - **Backend:** ASP.NET Core Web API on .NET 10, split into Domain ← BusinessLogic ← DataAccess projects plus a WebAPI host: one controller (`ScholarsController`), one handler per action organized by feature (`BusinessLogic/Features`) and a SQL repository (`ScholarRepository`)
-- **Database / Storage:** SQL Server (Azure SQL Edge in Docker), ADO.NET with parameterized inline SQL (no ORM, no stored procedures), SSDT project deployed with `sqlpackage`
+- **Database / Storage:** SQL Server (Azure SQL Database container in Docker), ADO.NET with parameterized inline SQL (no ORM, no stored procedures), SSDT project deployed with `sqlpackage`
 - **Tooling & Other:** OpenAPI + Swagger UI, xUnit v3 + Moq (Microsoft Testing Platform), Vitest + jsdom, ESLint (angular-eslint), Prettier, .NET analyzers (latest-recommended) + dotnet format, Postman collection
 
 ---
@@ -31,7 +31,7 @@ Before running this project, ensure you have the following installed:
 
 - .NET 10 SDK (10.0.405 or newer, pinned in `global.json`)
 - Node.js `^22.22.3`, `^24.15.0` or `>=26` with npm
-- Docker Desktop (runs the SQL Server container)
+- Docker Desktop with 4 GB of memory, or Docker Engine with the Compose plugin on Linux (runs the SQL Server container). On Windows, use WSL2 and run the scripts inside it.
 - A trusted ASP.NET Core dev certificate: `dotnet dev-certs https --trust` (once per machine)
 
 `sqlpackage` is installed automatically as a global dotnet tool by `run.sh` if it is missing.
@@ -56,7 +56,7 @@ The defaults work for local development. Settings live in `src/API/ImaloEducatio
 
 School reference data (name, color, lunch and transport prices) is not in the database. It lives in `src/UI/public/assets/schools.json`, so edit that file to change schools or prices.
 
-`run.sh` reads these environment variables if you need to override the defaults: `SQL_SA_PASSWORD`, `SQL_PORT`, `SQL_CONTAINER_NAME`, `SQL_IMAGE`, `SQL_PLATFORM` (defaults to `linux/arm64` on Apple Silicon and `linux/amd64` elsewhere), `SQL_DATABASE` and `API_URL`. It passes the resulting connection string to the API, so a changed port or password doesn't need an `appsettings.json` edit. Its logs (API output, `sqlpackage` output) go to `.run/`.
+`run.sh` reads these environment variables if you need to override the defaults: `SQL_SA_PASSWORD` (only takes effect when the database volume is first created), `SQL_PORT`, `SQL_CONTAINER_NAME`, `SQL_IMAGE`, `SQL_DATABASE` and `API_URL`. It passes the resulting connection string to the API, so a changed port or password doesn't need an `appsettings.json` edit. Its logs (API output, `sqlpackage` output) go to `.run/`.
 
 ### 3. Installation & Run
 
@@ -64,7 +64,7 @@ School reference data (name, color, lunch and transport prices) is not in the da
 ./run.sh
 ```
 
-This starts Docker if needed, creates or starts the `sqlserver` container, builds and publishes the database schema, starts the API in the background on `https://localhost:7244`, and then runs the Angular dev server in the foreground on `http://localhost:4203` and opens it in your browser. `Ctrl+C` stops the API and Angular; the database container keeps running. The script is safe to re-run.
+This starts Docker if needed, creates or starts the `azure-sql-dev` container, builds and publishes the database schema, starts the API in the background on `https://localhost:7244`, and then runs the Angular dev server in the foreground on `http://localhost:4203` and opens it in your browser. `Ctrl+C` stops the API and Angular; the database container keeps running. The script is safe to re-run.
 
 To build and test everything without starting any services:
 
@@ -82,7 +82,15 @@ There are no EF migrations. The schema is an SSDT project in `src/DB/ImaloEducat
 
 Deleting a scholar cascades to their parents, schedule and attendance. `SchoolId` on a scholar is a plain integer that matches `schools.json`; it is not a foreign key.
 
-The `sqlserver` container (port 1433) is the same one the Customer and Employee Management apps use; each app has its own database.
+The container is defined in `compose.yaml`: Microsoft's Azure SQL Database container (public preview, for development only), which runs natively on x64 and ARM64. It replaced Azure SQL Edge, which Microsoft retired in September 2025. Only this computer can connect to it, and its data lives in a named volume, so removing the container doesn't delete the databases. The same `azure-sql-dev` container is shared with the Customer and Employee Management apps; each app has its own database, and `compose.yaml` is identical in all three repos.
+
+To manage it by hand:
+
+```bash
+docker compose up -d --wait        # start it, and wait until it's ready
+docker compose stop                # stop it; the data stays
+docker compose down --volumes      # delete the databases of all three apps and start over
+```
 
 ---
 

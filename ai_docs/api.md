@@ -73,7 +73,7 @@ It is split into four projects with references pointing inward: Domain ← Busin
 ### Database connection
 
 - `SqlConnectionFactory` picks a connection string once per process, on first use:
-  - **macOS/Linux:** always `ConnectionStrings:Docker`, the Azure SQL Edge container. SQL Server has no macOS build.
+  - **macOS/Linux:** always `ConnectionStrings:Docker`, the Azure SQL Database container. SQL Server has no macOS build.
   - **Windows:** it tries Docker with a 3-second probe, then falls back to `ConnectionStrings:LocalSqlServer` (Windows auth).
 - The choice is logged as event 3 (Docker) or event 4 (the local fallback, a warning).
 - `run.sh` passes `ConnectionStrings__Docker` for the container it started.

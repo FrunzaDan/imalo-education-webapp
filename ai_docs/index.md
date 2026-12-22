@@ -32,7 +32,7 @@ Browser ──► Angular dev server :4203 (SSR via Express in Node)
                    ADO.NET, typed SqlParameters)
               │  no stored procedures, no ORM
               ▼
-           SQL Server (Azure SQL Edge container "sqlserver" :1433, database ImaloEducation)
+           SQL Server (Azure SQL Database container "azure-sql-dev" :1433, database ImaloEducation)
 ```
 
 - **No login.** The app runs on a local machine only; CORS limits browsers to the UI's origin.
@@ -89,4 +89,4 @@ Browser ──► Angular dev server :4203 (SSR via Express in Node)
 
 - **No authentication, on purpose.** The app runs locally only. Don't add auth without asking.
 - The API's shape differs from the sibling apps on purpose: inline SQL and no `ResponseModel` envelope. What is shared is the conventions: names, data types, Problem Details, logging, the database connection, and a set of identical UI files.
-- The sibling apps are customer-management-system and employee-management-system. Ports: customer 4204/7145, employee 4205/7146, Imalo 4203/7244; all three share the `sqlserver` container.
+- The sibling apps are customer-management-system and employee-management-system. Ports: customer 4204/7145, employee 4205/7146, Imalo 4203/7244; all three share the `azure-sql-dev` container (`compose.yaml`, identical in all three).
