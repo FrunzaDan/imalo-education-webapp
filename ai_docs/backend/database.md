@@ -1,19 +1,16 @@
 # Database
 
-## What it is
+Read when: changing a table or column, a JSON column's shape, or how the schema is deployed.
+Last verified: 2026-12-25, ab70bc75
 
 The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/ImaloEducation/`. There are no stored procedures and no seed data; the API uses inline SQL.
-
-## Key files / paths
 
 - `ImaloEducation.sqlproj`:
   - DSP is `SqlAzureV12DatabaseSchemaProvider`, because the local database is the Azure SQL Database container.
   - It has no pre- or post-deployment scripts.
 - `Tables/` — `Scholar`, `ScholarPickupSchedule`, `ScholarAttendance`, `ScholarParent`, `ScholarAuditLog`.
 
-## How it works
-
-### Tables
+## Tables
 
 - **`Scholar`:**
   - `ScholarId` (`NEWSEQUENTIALID()`);
@@ -21,7 +18,7 @@ The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/Imalo
   - `BirthDate` `DATE`;
   - `Gender` `TINYINT` (0 not declared, 1 male, 2 female; defaults to 0), the same values as the sibling apps;
   - `Grade` `TINYINT` (nullable, with a check);
-  - `SchoolId` `INT` (nullable). This is **not a FK**; schools live in `schools.json`.
+  - `SchoolId` `INT` (nullable). This is **not a FK**; schools live in `schools.json`. `CK_Scholar_SchoolId` only requires it to be above 0.
 - **`ScholarPickupSchedule`:**
   - one row per scholar, with `ScholarId` as the PK and a FK with `ON DELETE CASCADE`;
   - `ScheduleJson` is `NVARCHAR(MAX)` with `CHECK (ISJSON(...) = 1)`.
@@ -39,18 +36,18 @@ The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/Imalo
   - `OccurredAt` is `DATETIME2(3)` UTC;
   - there are two indexes, one per scholar and one global, both newest first.
 
-### Deploy
+## Deploy
 
 - `run.sh` publishes the dacpac with `sqlpackage` and `BlockOnPossibleDataLoss=false`, because this is a disposable dev database.
-- On the first publish, sqlpackage creates the database itself. There are no migrations.
+- `run.sh` creates the database first if it doesn't exist. There are no migrations.
 
-### Error handling (the same rules as the siblings' procs)
+## Error handling (the same rules as the siblings' procs)
 
 - Multi-statement writes run in one transaction.
 - The attendance save uses `SET XACT_ABORT ON` and `UPDLOCK, SERIALIZABLE`, then updates the row or inserts it.
 - Expected outcomes are return values, and the API turns them into `404`. Unexpected errors propagate to `GlobalExceptionHandler`.
 
-### Naming and data types (shared by all three apps)
+## Naming and data types (shared by all three apps)
 
 - **Naming:**
   - PascalCase everywhere, with no prefixes.
@@ -67,7 +64,7 @@ The `ImaloEducation` SQL Server database, as an SSDT project under `src/DB/Imalo
 - **Parameters:** every parameter has exactly its column's type.
 - **API/UI names:** JSON and TypeScript names are the camelCase column names (`scholarId`, `birthDate`, `occurredAt`).
 
-## Gotchas / conventions
+## Gotchas
 
 - Don't add a `School` table without asking. Static school data is deliberate.
 - The JSON columns only guarantee valid JSON. Their shape is enforced by the API's typed models.
