@@ -1,7 +1,7 @@
 # Architecture
 
 Read when: you are new to this repo, a term is unclear, or the task crosses UI, API and database.
-Last verified: 2026-12-25, ab70bc75
+Last verified: 2026-12-26, 341953a0
 
 A learning full-stack CRUD app for an afterschool program: it tracks scholars (students) and their parents, their weekly pickup times, and their daily attendance (lunch and transport, priced per school).
 
@@ -11,7 +11,8 @@ A learning full-stack CRUD app for an afterschool program: it tracks scholars (s
 | API | `src/API/ImaloEducationApi/` | .NET 10 ASP.NET Core Web API: Domain, BusinessLogic, DataAccess, WebAPI + tests |
 | DB | `src/DB/ImaloEducation/` | SQL Server, SSDT `.sqlproj` deployed with `sqlpackage` |
 
-- `build.sh` — build and test everything; starts nothing.
+- `build.sh` — build everything; starts nothing. `build-test.sh` — the same, then every check and test.
+- `publish.sh` — make the release files (API, dacpac, UI) in `publish/`; deploys nothing.
 - `run.sh` — start the Docker database, deploy the schema, then start the API and UI.
 - `src/API/Postman/` — Postman collection for manual API calls.
 - `src/UI/public/assets/schools.json` — school reference data (name, color, prices). It is not stored in the DB.

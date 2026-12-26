@@ -93,7 +93,7 @@ src/
             └── app.ts, app.config(.server).ts, app.routes(.server).ts
 ```
 
-Root scripts: `build.sh` (builds and tests everything, starts nothing) and `run.sh` (starts/creates the Docker SQL container, publishes the dacpac, starts the API and the UI).
+Root scripts: `build.sh` (builds everything), `build-test.sh` (builds, checks and tests everything), `publish.sh` (makes the release files in `publish/`, deploys nothing) and `run.sh` (starts/creates the Docker SQL container, publishes the dacpac, starts the API and the UI).
 
 ### API projects
 

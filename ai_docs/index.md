@@ -4,14 +4,14 @@ Open only the rows that match the task.
 
 | Read when... | File | Lines |
 |---|---|---|
-| New here, a term is unclear, or the task crosses UI, API and database | [architecture/overview](architecture/overview.md) | 58 |
+| New here, a term is unclear, or the task crosses UI, API and database | [architecture/overview](architecture/overview.md) | 59 |
 | Endpoints, handlers, validation, 4xx/5xx errors, the repository's SQL, settings, logging | [backend/api](backend/api.md) | 116 |
 | Tables, columns, JSON columns, schema deploy | [backend/database](backend/database.md) | 71 |
 | Pages, routes, services, data loading, forms, attendance editing, dates, SSR | [frontend/app](frontend/app.md) | 91 |
 | The `/charts` page and chart components | [frontend/charts](frontend/charts.md) | 22 |
 | Any template, CSS, message or name; files shared with the sibling apps | [frontend/ui-conventions](frontend/ui-conventions.md) | 61 |
 | Adding or running tests, one test only, what no test covers | [testing/testing](testing/testing.md) | 46 |
-| Build or start fails; Docker, TLS certificate, SSR build | [workflows/build-and-run](workflows/build-and-run.md) | 86 |
+| Build or start fails; Docker, TLS certificate, SSR build; release files | [workflows/build-and-run](workflows/build-and-run.md) | 98 |
 | Several agents at once, worktrees | [workflows/multi-agent](workflows/multi-agent.md) | 37 |
 
 ## Feature map

@@ -1,16 +1,18 @@
 # Build and run
 
 Read when: building, starting the app, or a start-up, Docker, certificate or database problem.
-Last verified: 2026-12-25, ab70bc75
+Last verified: 2026-12-26, 341953a0
 
 ## Files
 
-- `build.sh` — 1. restores and builds the API with warnings as errors (`-warnaserror`), then `dotnet format --verify-no-changes`; 2. `dotnet test`; 3. builds
-  the DB project; 4. `npm ci`, `npm run format:check`, `npm run lint`, `npm run build`; 5. `npm test`. `--skip-tests` skips 2 and 5. It starts nothing.
+- `build.sh` — only builds: the API with warnings as errors (`-warnaserror`), the DB project, then `npm ci` and `npm run build`. It starts nothing.
+- `build-test.sh` — the full check: `build.sh`, `dotnet format --verify-no-changes`, `dotnet test`, `npm run format:check`, `npm run lint`, `npm test`.
+  `--skip-tests` skips only the two test runs.
+- `publish.sh` — makes the [release files](#release-files-publishsh).
 - `run.sh` — the full dev environment. Safe to re-run. On Windows, run it inside WSL2.
 - `compose.yaml` — the database container.
 - `.run/` — logs (`api.log`, `sqlpackage.log`) and the exported dev certificate, gitignored.
-- `.vscode/` — shared VS Code tasks (`run.sh`, `build.sh`, `dotnet test`, `ng serve`, `ng test`), launch configs (API, `ng serve`, `ng test` in Node, "API + UI") and recommended extensions. Same in all three sibling apps. Open the repo root, not `src/UI/`.
+- `.vscode/` — shared VS Code tasks (the four root scripts, `dotnet test`, `ng serve`, `ng test`), launch configs (API, `ng serve`, `ng test` in Node, "API + UI") and recommended extensions. Same in all three sibling apps. Open the repo root, not `src/UI/`.
 - `global.json` (repo root) — .NET 10 SDK for every project, the DB one included, and `dotnet test` on Microsoft Testing Platform.
 - `src/UI/angular.json` — `outputMode: "server"`, dev server on port 4203.
 
@@ -24,13 +26,23 @@ It checks the `SQL_*` values first, then:
 4. Installs `sqlpackage` 170.3.93 if it's missing or can't run, and builds the `.sqlproj`.
 5. Creates the database if it doesn't exist, waits until it can be opened, and publishes the schema with `BlockOnPossibleDataLoss=false` (up to 3 attempts):
    a schema change that drops a column drops its data without asking.
-6. Starts the API at `https://localhost:7244` with `ConnectionStrings__Docker` pointing at that container, and waits up to 60 s for it. If the API doesn't
-   come up, the script fails. Then it exports the API's TLS certificate to `.run/dev-cert.pem` and sets `NODE_EXTRA_CA_CERTS`, so Node (SSR) trusts it.
+6. Starts the API at `https://localhost:7244` with `ConnectionStrings__Docker` pointing at that container, and waits about a minute for it. If the API doesn't
+   come up, the script fails, at once if the process stopped. Then it exports the API's TLS certificate to `.run/dev-cert.pem` and sets `NODE_EXTRA_CA_CERTS`, so Node (SSR) trusts it.
 7. Runs `npm ci` if `package-lock.json` changed, then `npm start -- --open` at `http://localhost:4203`, which opens it in the browser. `Ctrl+C` stops the API
    and the dev server; the database container keeps running.
 
 You can override `SQL_PORT`, `SQL_SA_PASSWORD`, `SQL_DATABASE`, `SQL_CONTAINER_NAME`, `SQL_IMAGE` and `API_URL`. `API_URL` only tells the script where to
 look for the API; the API's own port comes from `launchSettings.json`.
+
+## Release files (`publish.sh`)
+
+Runs `build-test.sh` (with `--skip-checks` only `build.sh`), then fills `publish/` (gitignored, replaced on every run) and prints how to start each part. There is no deploy target.
+
+- **`api/`:** a framework-dependent Release build for any OS. Start it from inside `api/`, or it doesn't find `appsettings.json`. That file holds the local-dev `sa` password:
+  override `ConnectionStrings__Docker`. `appsettings.<Environment>.json`, certificates and keys are left out.
+- **`db/`:** the dacpac. It seeds nothing.
+- **`ui/`:** the SSR build with its packages bundled, so it needs no `node_modules`. The API address (`environment.ts`) is fixed at build time. Start it on port 4203,
+  the only origin `Cors:AllowedOrigins` lets in. For pages rendered per request, Node must trust the API's certificate (`NODE_EXTRA_CA_CERTS`).
 
 ## The database container (`compose.yaml`)
 
@@ -60,7 +72,7 @@ docker compose down --volumes      # delete the databases of all three apps and 
 ## SSR build
 
 - `npm run build` outputs `dist/imalo-education-webapp/browser` and `dist/imalo-education-webapp/server`.
-- `npm run serve:ssr:imalo-education-webapp` runs the built server on port 4000, with `NG_ALLOWED_HOSTS=localhost,127.0.0.1`. That's only needed for deploying; `run.sh` doesn't use it.
+- `npm run serve:ssr:imalo-education-webapp` runs the built server on port 4000, with `NG_ALLOWED_HOSTS=localhost,127.0.0.1`. `run.sh` doesn't use it.
 
 ## When `run.sh` stops with an error
 
@@ -70,7 +82,7 @@ fail in seconds:
 - **.NET SDK missing:** names the version `global.json` needs, the installed SDKs and the download page.
 - **Port taken** (API, Angular dev server or SQL): checked before anything starts; names the process holding it (usually a leftover run, so `kill <pid>`).
 - **Docker Desktop missing or slow to start:** says so instead of hanging.
-- **Wrong SA password:** the password is fixed when the volume is first created. Offers `SQL_SA_PASSWORD='…' ./run.sh`, or `docker compose down --volumes`, which deletes every app's database.
+- **Wrong SA password:** the password is fixed when the volume is first created. Offers `SQL_SA_PASSWORD='…' ./run.sh`, or deleting the container and its volume in Docker Desktop, which deletes every app's database.
 - **Unusable `SQL_*` value** (weak password, bad port, system database): says what's wrong before starting anything.
 - **Container doesn't start:** prints its last log lines (usually too little Docker memory: give it 4 GB).
 - **Container paused or unhealthy:** resumes it, waits up to 30 s for it to recover, then restarts it.
