@@ -211,7 +211,7 @@ There is no login: the app opens straight on the dashboard. To have something to
 ```bash
 ./build.sh             # build only
 ./build-test.sh        # build, check and test; --skip-tests leaves out the tests
-./publish.sh           # the full check, then the release files in publish/
+./publish.sh           # builds, then makes the release files in publish/
 ```
 
 ### Useful addresses

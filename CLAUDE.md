@@ -12,7 +12,7 @@ Before non-trivial work, read `ai_docs/index.md`, then open only the docs that m
 |---|---|
 | Full check, starts nothing | `./build-test.sh` (`--skip-tests` for a faster one) |
 | Build only | `./build.sh` |
-| Release files in `publish/`, deploys nothing | `./publish.sh` (full check first; `--skip-checks` only builds) |
+| Release files in `publish/`, deploys nothing | `./publish.sh` (builds first; no checks or tests) |
 | API tests | `dotnet test --solution src/API/ImaloEducationApi/ImaloEducation.slnx` |
 | API format check | `dotnet format src/API/ImaloEducationApi/ImaloEducation.slnx --verify-no-changes` |
 | DB project | `dotnet build src/DB/ImaloEducation/ImaloEducation.sqlproj` |
