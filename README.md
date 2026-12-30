@@ -12,7 +12,7 @@ Imalo Education Webapp is a full-stack app for the day-to-day admin of an afters
 - **Dashboard and charts:** The dashboard gives an overview of the current day, and the charts page summarizes the scholar and attendance data with the app's own SVG chart components (no chart library).
 - **Audit log:** Every change to a scholar is logged. Each scholar has their own history, and a paged global log shows every change across the app.
 - **CSV export and test data:** The scholar list and attendance can be exported to CSV. The About page generates demo scholars with random schedules and attendance, so every page has data to show.
-- **One-command scripts:** `run.sh` starts the SQL Server container in Docker, deploys the schema, and runs the API and the Angular dev server. `build.sh` builds every layer (API, database project, UI), `build-test.sh` also checks and tests them, as a check before committing, and `publish.sh` makes the release files. None of the three starts any services.
+- **One-command scripts:** `run.sh` starts the SQL Server container in Docker, deploys the schema, and runs the API and the Angular dev server. `build.sh` builds every layer (API, database project, UI), `test.sh` checks and tests them, `build-test.sh` does both, as a check before committing, and `publish.sh` makes the release files. None of these starts any services.
 
 ---
 
@@ -32,7 +32,7 @@ Before running this project, ensure you have the following installed:
 - .NET 10 SDK (10.0.405 or newer, pinned in `global.json`)
 - Node.js `^22.22.3`, `^24.15.0` or `>=26` with npm
 - Docker Desktop with 4 GB of memory, or Docker Engine with the Compose plugin on Linux (runs the SQL Server container). On Windows, use WSL2 and run the scripts inside it.
-- A trusted ASP.NET Core dev certificate: `dotnet dev-certs https --trust` (once per machine)
+- A trusted ASP.NET Core dev certificate: `run.sh` sets it up the first time, or run `dotnet dev-certs https --trust` once
 
 `sqlpackage` is installed automatically as a global dotnet tool by `run.sh` if it is missing.
 
@@ -72,7 +72,7 @@ To build and test everything without starting any services:
 ./build-test.sh
 ```
 
-That runs `./build.sh`, which builds the .NET solution with warnings treated as errors, the SQL project, and the UI (`npm ci` and the production build). Then it checks the code with `dotnet format --verify-no-changes`, runs the xUnit tests, and runs the Prettier check, ESLint and the Vitest suite for the UI. Pass `--skip-tests` to skip both test steps, or run `./build.sh` to only build.
+That runs `./build.sh`, which builds the .NET solution with warnings treated as errors, the SQL project, and the UI (`npm ci` and the production build). Then it checks the code with `dotnet format --verify-no-changes`, runs the xUnit tests, and runs the Prettier check, ESLint and the Vitest suite for the UI. Pass `--skip-tests` to skip both test steps, or run `./build.sh` to only build, or `./test.sh` to only check and test.
 
 To make the release files:
 
@@ -80,7 +80,7 @@ To make the release files:
 ./publish.sh
 ```
 
-That builds everything (no checks or tests: run `./build-test.sh` first), then puts the API, the database schema (`.dacpac`) and the UI with its SSR server in `publish/`, and prints how to start them. It deploys nothing. The settings in `publish/api/appsettings.json` are for local development: override the connection string with environment variables such as `ConnectionStrings__Docker`.
+That builds everything (no checks or tests: run `./build-test.sh` first), then puts the API, the database schema (`.dacpac`) and the UI with its SSR server in `output/`, and prints how to start them. It deploys nothing. The settings in `output/api/appsettings.json` are for local development: override the connection string with environment variables such as `ConnectionStrings__Docker`.
 
 ---
 

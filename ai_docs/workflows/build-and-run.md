@@ -1,18 +1,20 @@
 # Build and run
 
 Read when: building, starting the app, or a start-up, Docker, certificate or database problem.
-Last verified: 2026-12-28, 4c04a2a3
+Last verified: 2026-12-30, 58517848
 
 ## Files
 
 - `build.sh` — only builds: the API with warnings as errors (`-warnaserror`), the DB project, then `npm ci` and `npm run build`. It starts nothing.
-- `build-test.sh` — the full check: `build.sh`, `dotnet format --verify-no-changes`, `dotnet test`, `npm run format:check`, `npm run lint`, `npm test`.
+- `build-test.sh` — the full check: `build.sh`, then `test.sh`.
+- `test.sh` — the checks and tests alone. Compiles what changed in the .NET solution first, then `dotnet format --verify-no-changes`, `dotnet test`, `npm run format:check`, `npm run lint`, `npm test`.
   `--skip-tests` skips only the two test runs.
 - `publish.sh` — makes the [release files](#release-files-publishsh).
 - `run.sh` — the full dev environment. Safe to re-run. On Windows, run it inside WSL2.
+- `scripts/common.sh` — what the root scripts share: numbered steps, failure messages, tool checks. The same file in every sibling repo.
 - `compose.yaml` — the database container.
 - `.run/` — logs (`api.log`, `sqlpackage.log`) and the exported dev certificate, gitignored.
-- `.vscode/` — shared VS Code tasks (the four root scripts, `dotnet test`, `ng serve`, `ng test`), launch configs (API, `ng serve`, `ng test` in Node, "API + UI") and recommended extensions. Same in all three sibling apps. Open the repo root, not `src/UI/`.
+- `.vscode/` — shared VS Code tasks (the five root scripts, `dotnet test`, `ng serve`, `ng test`), launch configs (API, `ng serve`, `ng test` in Node, "API + UI") and recommended extensions. Same in all three sibling apps. Open the repo root, not `src/UI/`.
 - `global.json` (repo root) — .NET 10 SDK for every project, the DB one included, and `dotnet test` on Microsoft Testing Platform.
 - `src/UI/angular.json` — `outputMode: "server"`, dev server on port 4203.
 
@@ -36,7 +38,7 @@ look for the API; the API's own port comes from `launchSettings.json`.
 
 ## Release files (`publish.sh`)
 
-Runs `build.sh` (no checks or tests: `build-test.sh` first), then fills `publish/` (gitignored, replaced on every run) and prints how to start each part. There is no deploy target.
+Runs `build.sh` (no checks or tests: `build-test.sh` first), then fills `output/` (gitignored, replaced on every run) and prints how to start each part. There is no deploy target.
 
 - **`api/`:** a framework-dependent Release build for any OS. Start it from inside `api/`, or it doesn't find `appsettings.json`. That file holds the local-dev `sa` password:
   override `ConnectionStrings__Docker`. `appsettings.<Environment>.json`, certificates and keys are left out.
@@ -91,7 +93,7 @@ fail in seconds:
 
 ## Gotchas
 
-- **One-time setup:** `dotnet dev-certs https --trust`.
+- **One-time setup:** `run.sh` runs `dotnet dev-certs https --trust` when the certificate is missing or not trusted; the system may ask for a password.
 - **Browser shows `ERR_CERT_AUTHORITY_INVALID`:** run `dotnet dev-certs https --clean && dotnet dev-certs https --trust`. Never use `--export-path`, which regenerates the certificate.
 - There's no seed data and no test login.
 - `sqlpackage` is pinned; don't bump it without checking the installed .NET runtime.

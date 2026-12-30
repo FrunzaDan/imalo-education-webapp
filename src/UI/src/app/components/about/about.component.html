@@ -63,7 +63,7 @@
     <div class="about-card__header">Build &amp; run scripts</div>
     <div class="about-card__body">
       <p>
-        Four scripts at the repository root wrap all of the above so nothing
+        Five scripts at the repository root wrap all of the above so nothing
         needs to be pieced together by hand:
       </p>
       <ul>
@@ -78,8 +78,12 @@
           test suites. It needs no database.
         </li>
         <li>
+          <code>./test.sh</code> — the same checks and tests, without the full
+          build.
+        </li>
+        <li>
           <code>./publish.sh</code> — builds everything, then puts the release
-          files (API, database schema and UI) in <code>publish/</code>. It
+          files (API, database schema and UI) in <code>output/</code>. It
           deploys nothing.
         </li>
         <li>

@@ -194,7 +194,7 @@ SaveAttendanceHandler ──► ScholarRepository
 - .NET 10 SDK (pinned in `global.json`)
 - Node.js 22, 24 or 26 with npm
 - Docker Desktop
-- A trusted dev certificate, once per machine: `dotnet dev-certs https --trust`
+- A trusted dev certificate: `run.sh` sets it up the first time (or run `dotnet dev-certs https --trust` once)
 
 ### Run everything
 
@@ -211,7 +211,8 @@ There is no login: the app opens straight on the dashboard. To have something to
 ```bash
 ./build.sh             # build only
 ./build-test.sh        # build, check and test; --skip-tests leaves out the tests
-./publish.sh           # builds, then makes the release files in publish/
+./test.sh              # check and test only, compiling just what changed
+./publish.sh           # builds, then makes the release files in output/
 ```
 
 ### Useful addresses

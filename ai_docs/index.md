@@ -11,7 +11,7 @@ Open only the rows that match the task.
 | The `/charts` page and chart components | [frontend/charts](frontend/charts.md) | 22 |
 | Any template, CSS, message or name; files shared with the sibling apps | [frontend/ui-conventions](frontend/ui-conventions.md) | 61 |
 | Adding or running tests, one test only, what no test covers | [testing/testing](testing/testing.md) | 46 |
-| Build or start fails; Docker, TLS certificate, SSR build; release files | [workflows/build-and-run](workflows/build-and-run.md) | 98 |
+| Build or start fails; Docker, TLS certificate, SSR build; release files | [workflows/build-and-run](workflows/build-and-run.md) | 100 |
 | Several agents at once, worktrees | [workflows/multi-agent](workflows/multi-agent.md) | 37 |
 
 ## Feature map
